@@ -41,11 +41,13 @@ td.matchCell small{color:#aaa;font-weight:400;display:block}
 <body>
 <h1>⚽ Foot Prédiction</h1>
 <p class="sub">Juste pour moi. Pas de pari dans l'app.<br>Premier côte 3h avant • 1 X 2 • Over/Under 1,5 - 2,5 - 3,5 • BTTS</p>
+
 <div class="stats">
 <div><b id="statTotal">0</b><small>Matchs</small></div>
 <div><b id="statFinished">0</b><small>Terminés</small></div>
 <div><b id="statPercent">0%</b><small>Côtes gagnées</small></div>
 </div>
+
 <div class="searchBox"><input id="searchInput" placeholder="🔎 Chercher une côte, ex : 1.57" inputmode="decimal"></div>
 
 <div class="twoBtns">
@@ -73,151 +75,191 @@ td.matchCell small{color:#aaa;font-weight:400;display:block}
 </div></div>
 
 <script>
+/* ====== Données de démonstration (secours si data.json absent) ====== */
 function mk(match,league,date,startTime,score,htScore,c1){
   var p=score.split('-'),a=+p[0],b=+p[1],t=a+b;
-    function r(ok){return ok?'win':'lose';}
-      return {match:match,league:league,date:date,startTime:startTime,score:score,htScore:htScore,odds:{
-          "1":{cote:c1,result:r(a>b)},"X":{cote:3.80,result:r(a===b)},"2":{cote:5.20,result:r(b>a)},
-              "+1,5":{cote:1.25,result:r(t>1)},"-1,5":{cote:3.60,result:r(t<2)},
-                  "+2,5":{cote:1.85,result:r(t>2)},"-2,5":{cote:1.95,result:r(t<3)},
-                      "+3,5":{cote:3.10,result:r(t>3)},"-3,5":{cote:1.35,result:r(t<4)},
-                          "BTTS Non":{cote:2.00,result:r(!(a>0&&b>0))},"BTTS Oui":{cote:1.75,result:r(a>0&&b>0)}
-                            }};
-                            }
-                            var demoData=[
-                             mk("Barcelone vs Real Madrid","Espagne","2026-12-30","20:00","1-2","0-1",2.40),
-                              mk("Arsenal vs Chelsea","Angleterre","2026-12-30","17:30","3-1","2-0",1.57),
-                               mk("PSG vs Marseille","France","2026-12-29","20:45","1-1","1-0",1.57),
-                                mk("Inter vs Milan","Italie","2026-12-29","18:00","2-1","1-1",1.57),
-                                 mk("Bayern vs Dortmund","Allemagne","2026-12-29","18:30","3-2","2-1",1.57),
-                                  mk("Liverpool vs City","Angleterre","2026-12-28","17:30","2-1","1-0",1.57),
-                                   mk("Naples vs Roma","Italie","2026-12-28","20:45","2-0","1-0",1.57),
-                                    mk("Porto vs Benfica","Portugal","2026-12-28","21:15","3-1","2-1",1.57),
-                                     mk("Ajax vs PSV","Pays-Bas","2026-12-27","16:45","1-1","0-1",1.57),
-                                      mk("Celtic vs Rangers","Ecosse","2026-12-27","13:00","2-1","1-1",1.57)
-                                      ];
-                                      var allData=demoData;
-                                      var cols=["1","X","2","+1,5","-1,5","+2,5","-2,5","+3,5","-3,5","BTTS Non","BTTS Oui"];
-                                      var lieuName={"1":"1","X":"N","2":"2","+1,5":"+1,5","-1,5":"-1,5","+2,5":"+2,5","-2,5":"-2,5","+3,5":"+3,5","-3,5":"-3,5","BTTS Non":"Non","BTTS Oui":"OUI"};
+  function r(ok){return ok?'win':'lose';}
+  return {match:match,league:league,date:date,startTime:startTime,score:score,htScore:htScore,odds:{
+    "1":{cote:c1,result:r(a>b)},"X":{cote:3.80,result:r(a===b)},"2":{cote:5.20,result:r(b>a)},
+    "+1,5":{cote:1.25,result:r(t>1)},"-1,5":{cote:3.60,result:r(t<2)},
+    "+2,5":{cote:1.85,result:r(t>2)},"-2,5":{cote:1.95,result:r(t<3)},
+    "+3,5":{cote:3.10,result:r(t>3)},"-3,5":{cote:1.35,result:r(t<4)},
+    "BTTS Non":{cote:2.00,result:r(!(a>0&&b>0))},"BTTS Oui":{cote:1.75,result:r(a>0&&b>0)}
+  }};
+}
 
-                                      function openPanel(name){
-                                        ['Odds','Matches','Very'].forEach(function(n){
-                                            document.getElementById('panel'+n).classList.toggle('open',n.toLowerCase()===name);
-                                                document.getElementById('btn'+n).classList.toggle('active',n.toLowerCase()===name);
-                                                  });
-                                                  }
-                                                  document.getElementById('btnOdds').addEventListener('click',function(){openPanel('odds');});
-                                                  document.getElementById('btnMatches').addEventListener('click',function(){openPanel('matches');});
-                                                  document.getElementById('btnVery').addEventListener('click',function(){openPanel('very');});
-                                                  document.getElementById('searchInput').addEventListener('input',renderApp);
+var demoData=[
+  mk("Barcelone vs Real Madrid","Espagne","2026-12-30","20:00","1-2","0-1",2.40),
+  mk("Arsenal vs Chelsea","Angleterre","2026-12-30","17:30","3-1","2-0",1.57),
+  mk("PSG vs Marseille","France","2026-12-29","20:45","1-1","1-0",1.57),
+  mk("Inter vs Milan","Italie","2026-12-29","18:00","2-1","1-1",1.57),
+  mk("Bayern vs Dortmund","Allemagne","2026-12-29","18:30","3-2","2-1",1.57),
+  mk("Liverpool vs City","Angleterre","2026-12-28","17:30","2-1","1-0",1.57),
+  mk("Naples vs Roma","Italie","2026-12-28","20:45","2-0","1-0",1.57),
+  mk("Porto vs Benfica","Portugal","2026-12-28","21:15","3-1","2-1",1.57),
+  mk("Ajax vs PSV","Pays-Bas","2026-12-27","16:45","1-1","0-1",1.57),
+  mk("Celtic vs Rangers","Ecosse","2026-12-27","13:00","2-1","1-1",1.57)
+];
 
-                                                  function outcomesOfMatch(m){
-                                                    if(!m.score)return [];
-                                                      var p=m.score.split('-');if(p.length!==2)return [];
-                                                        var a=+p[0],b=+p[1],total=a+b,out=[];
-                                                          if(a>b)out.push("match équipe 1 gagné");
-                                                            if(a===b)out.push("match nul");
-                                                              if(b>a)out.push("match équipe 2 gagné");
-                                                                if(total>1)out.push("match plus de 1 but");
-                                                                  if(total>2)out.push("match plus de 2 buts");
-                                                                    if(total>3)out.push("match plus de 3 but");
-                                                                      if(total<2)out.push("match moins de 2 buts");
-                                                                        if(total<3)out.push("match moins de 3 buts");
-                                                                          if(total<4)out.push("match moins de 4 buts");
-                                                                            if(a>0&&b>0){out.push("match but partout");out.push("match deux équipes marque");}
-                                                                              if((a>0&&b===0)||(a===0&&b>0))out.push("match un seul équipe marque");
-                                                                                if(a===0&&b===0)out.push("match 0-0");
-                                                                                  out.push("match "+a+"-"+b);
-                                                                                    if(a>b&&b>0)out.push("match équipe 1 gagné mais on lui marque");
-                                                                                      if(b>a&&a>0)out.push("match équipe 2 gagné mais on lui marque");
-                                                                                        if(a>0)out.push("match équipe 1 marque");
-                                                                                          if(b>0)out.push("match équipe 2 marque");
-                                                                                            if(m.htScore){
-                                                                                                var h=m.htScore.split('-'),ha=+h[0],hb=+h[1];
-                                                                                                    if(ha+hb>0)out.push("match plus de but 1e mi-temps");
-                                                                                                        if(ha+hb===0)out.push("match pas de but 1e mi-temps");
-                                                                                                            if((a-ha)+(b-hb)>0)out.push("match plus de but 2e mi-temps");
-                                                                                                                if(ha>0&&hb>0)out.push("match deux équipes marque dans 1e mi-temps");
-                                                                                                                    if((a-ha)>0&&(b-hb)>0)out.push("match deux équipes marque dans 2e mi-temps");
-                                                                                                                        if(ha>0&&hb>0&&(a-ha)>0&&(b-hb)>0)out.push("match deux équipes marque dans 1e et 2e Mi-temps");
-                                                                                                                          }
-                                                                                                                            return out;
-                                                                                                                            }
+var allData = demoData;
+var cols = ["1","X","2","+1,5","-1,5","+2,5","-2,5","+3,5","-3,5","BTTS Non","BTTS Oui"];
 
-                                                                                                                            function renderApp(){
-                                                                                                                              var finishedOdds=0,wins=0;
-                                                                                                                                allData.forEach(function(m){cols.forEach(function(c){var o=m.odds&&m.odds[c];if(o&&(o.result==='win'||o.result==='lose')){finishedOdds++;if(o.result==='win')wins++;}});});
-                                                                                                                                  document.getElementById('statTotal').textContent=allData.length;
-                                                                                                                                    document.getElementById('statFinished').textContent=allData.filter(function(m){return m.score;}).length;
-                                                                                                                                      document.getElementById('statPercent').textContent=finishedOdds?Math.round(wins/finishedOdds*100)+'%':'0%';
-                                                                                                                                        var q=document.getElementById('searchInput').value.trim().replace(',','.');
+/* ====== Navigation entre panneaux ====== */
+function openPanel(name){
+  ['Odds','Matches','Very'].forEach(function(n){
+    document.getElementById('panel'+n).classList.toggle('open', n.toLowerCase()===name);
+    document.getElementById('btn'+n).classList.toggle('active', n.toLowerCase()===name);
+  });
+}
+document.getElementById('btnOdds').addEventListener('click', function(){ openPanel('odds'); });
+document.getElementById('btnMatches').addEventListener('click', function(){ openPanel('matches'); });
+document.getElementById('btnVery').addEventListener('click', function(){ openPanel('very'); });
+document.getElementById('searchInput').addEventListener('input', renderApp);
 
-                                                                                                                                          var matchesHtml='';
-                                                                                                                                            allData.forEach(function(m){
-                                                                                                                                                if(q){var found=false;cols.forEach(function(c){var o=m.odds&&m.odds[c];if(o&&String(o.cote)===q)found=true;});if(!found)return;}
-                                                                                                                                                    matchesHtml+='<tr><td><b>'+(m.startTime||'-')+'</b></td><td class="matchCell">'+m.match+'<small>'+m.league+' • '+m.date+'</small></td><td><b>'+(m.score||'-')+'</b></td>';
-                                                                                                                                                        cols.forEach(function(c){
-                                                                                                                                                              var o=m.odds&&m.odds[c];
-                                                                                                                                                                    if(!o)matchesHtml+='<td class="wait">-</td>';
-                                                                                                                                                                          else{
-                                                                                                                                                                                  var cls=o.result==='win'?'win':o.result==='lose'?'lose':'wait';
-                                                                                                                                                                                          var style=(q&&String(o.cote)===q)?' style="outline:2px solid #fff"':'';
-                                                                                                                                                                                                  matchesHtml+='<td class="'+cls+'"'+style+'>'+Number(o.cote).toFixed(2)+'</td>';
-                                                                                                                                                                                                        }
-                                                                                                                                                                                                            });
-                                                                                                                                                                                                                matchesHtml+='</tr>';
-                                                                                                                                                                                                                  });
-                                                                                                                                                                                                                    document.getElementById('matchesBody').innerHTML=matchesHtml||'<tr><td colspan="14">Aucun match avec cette côte</td></tr>';
+/* ====== Texte explicatif d'un résultat ====== */
+function outcomeTextFor(m, market){
+  if(!m.score) return "";
+  var p=m.score.split('-'), a=+p[0], b=+p[1], t=a+b;
+  if(market==="1")       return a>b ? "équipe 1 gagne" : "équipe 1 ne gagne pas";
+  if(market==="X")       return a===b ? "match nul" : "pas de nul";
+  if(market==="2")       return b>a ? "équipe 2 gagne" : "équipe 2 ne gagne pas";
+  if(market==="+1,5")    return t>1 ? "plus de 1 but" : "moins de 2 buts";
+  if(market==="-1,5")    return t<2 ? "moins de 2 buts" : "plus de 1 but";
+  if(market==="+2,5")    return t>2 ? "plus de 2 buts" : "moins de 3 buts";
+  if(market==="-2,5")    return t<3 ? "moins de 3 buts" : "plus de 2 buts";
+  if(market==="+3,5")    return t>3 ? "plus de 3 buts" : "moins de 4 buts";
+  if(market==="-3,5")    return t<4 ? "moins de 4 buts" : "plus de 3 buts";
+  if(market==="BTTS Oui")return (a>0&&b>0) ? "les 2 équipes marquent" : "pas les 2 équipes marquent";
+  if(market==="BTTS Non")return !(a>0&&b>0) ? "pas les 2 équipes marquent" : "les 2 équipes marquent";
+  return "";
+}
 
-                                                                                                                                                                                                                      var groups={};
-                                                                                                                                                                                                                        allData.forEach(function(m){cols.forEach(function(c){
-                                                                                                                                                                                                                            var o=m.odds&&m.odds[c];if(!o||(o.result!=='win'&&o.result!=='lose'))return;
-                                                                                                                                                                                                                                var key=c+'|'+Number(o.cote).toFixed(2);
-                                                                                                                                                                                                                                    if(!groups[key])groups[key]={market:c,cote:o.cote,total:0,win:0};
-                                                                                                                                                                                                                                        groups[key].total++;if(o.result==='win')groups[key].win++;
-                                                                                                                                                                                                                                          });});
-                                                                                                                                                                                                                                            var rows=Object.values(groups).filter(function(g){return !q||String(g.cote)===q;});
-                                                                                                                                                                                                                                              rows.sort(function(a,b){return b.total-a.total;});
-                                                                                                                                                                                                                                                document.getElementById('oddsBody').innerHTML=rows.map(function(g){
-                                                                                                                                                                                                                                                    var rate=g.total-g.win;
-                                                                                                                                                                                                                                                        var p=g.total?Math.round(g.win/g.total*100):0;
-                                                                                                                                                                                                                                                            var cls=p>=70?'good':p>=50?'mid':'bad';
-                                                                                                                                                                                                                                                                var txt=p>=70?'Très fiable ⭐':p>=50?'Moyen ⚠️':'Pas fiable ❌';
-                                                                                                                                                                                                                                                                    return '<tr><td><b>'+g.market+'</b></td><td><b>'+Number(g.cote).toFixed(2)+'</b></td><td>'+g.total+'</td><td>'+g.win+'</td><td>'+rate+'</td><td class="'+cls+'">'+p+'%<br><small>'+g.win+' réussi / '+rate+' raté</small></td><td class="'+cls+'">'+txt+'</td></tr>';
-                                                                                                                                                                                                                                                                      }).join('')||'<tr><td colspan="7">Aucune côte trouvée</td></tr>';
+/* ====== Rendu principal ====== */
+function renderApp(){
+  /* --- Stats --- */
+  var finishedOdds=0, wins=0;
+  allData.forEach(function(m){
+    cols.forEach(function(c){
+      var o = m.odds && m.odds[c];
+      if(o && (o.result==='win' || o.result==='lose')){
+        finishedOdds++;
+        if(o.result==='win') wins++;
+      }
+    });
+  });
+  document.getElementById('statTotal').textContent    = allData.length;
+  document.getElementById('statFinished').textContent = allData.filter(function(m){return m.score;}).length;
+  document.getElementById('statPercent').textContent  = finishedOdds ? Math.round(wins/finishedOdds*100)+'%' : '0%';
 
-                                                                                                                                                                                                                                                                        var tfGroups={};
-                                                                                                                                                                                                                                                                          allData.forEach(function(m){
-                                                                                                                                                                                                                                                                              if(!m.score)return;
-                                                                                                                                                                                                                                                                                  var outs=outcomesOfMatch(m);
-                                                                                                                                                                                                                                                                                      cols.forEach(function(c){
-                                                                                                                                                                                                                                                                                            var o=m.odds&&m.odds[c];if(!o)return;
-                                                                                                                                                                                                                                                                                                  var key=Number(o.cote).toFixed(2)+'|'+c;
-                                                                                                                                                                                                                                                                                                        if(!tfGroups[key])tfGroups[key]={cote:o.cote,lieu:lieuName[c],total:0,counts:{}};
-                                                                                                                                                                                                                                                                                                              tfGroups[key].total++;
-                                                                                                                                                                                                                                                                                                                    outs.forEach(function(txt){tfGroups[key].counts[txt]=(tfGroups[key].counts[txt]||0)+1;});
-                                                                                                                                                                                                                                                                                                                        });
-                                                                                                                                                                                                                                                                                                                          });
-                                                                                                                                                                                                                                                                                                                            var tfRows=[];
-                                                                                                                                                                                                                                                                                                                              Object.values(tfGroups).forEach(function(g){
-                                                                                                                                                                                                                                                                                                                                  if(q&&String(g.cote)!==q)return;
-                                                                                                                                                                                                                                                                                                                                      Object.keys(g.counts).forEach(function(txt){
-                                                                                                                                                                                                                                                                                                                                            var reussi=g.counts[txt];
-                                                                                                                                                                                                                                                                                                                                                  var rate=g.total-reussi;
-                                                                                                                                                                                                                                                                                                                                                        var p=g.total?Math.round(reussi/g.total*100):0;
-                                                                                                                                                                                                                                                                                                                                                              if(p>=70&&g.total>=5){
-                                                                                                                                                                                                                                                                                                                                                                      tfRows.push({cote:g.cote,lieu:g.lieu,total:g.total,reussi:reussi,rate:rate,p:p,txt:txt});
-                                                                                                                                                                                                                                                                                                                                                                            }
-                                                                                                                                                                                                                                                                                                                                                                                });
-                                                                                                                                                                                                                                                                                                                                                                                  });
-                                                                                                                                                                                                                                                                                                                                                                                    tfRows.sort(function(a,b){return b.p-a.p||b.total-a.total;});
-                                                                                                                                                                                                                                                                                                                                                                                      document.getElementById('veryBody').innerHTML=tfRows.map(function(r){
-                                                                                                                                                                                                                                                                                                                                                                                          return '<tr><td class="tfCote">'+Number(r.cote).toFixed(2).replace('.',',')+'</td><td class="tfLieu">'+r.lieu+'</td><td class="tfPct">'+r.p+'%<br><small>'+r.reussi+' réussi / '+r.rate+' raté<br>/ '+r.total+' sorti</small></td><td class="tfResult">Avec ça : '+r.txt+'</td></tr>';
-                                                                                                                                                                                                                                                                                                                                                                                            }).join('')||'<tr><td colspan="4" class="tfResult">Rien à 70% avec au moins 5 sorties pour le moment.</td></tr>';
-                                                                                                                                                                                                                                                                                                                                                                                            }
-                                                                                                                                                                                                                                                                                                                                                                                            renderApp();
-                                                                                                                                                                                                                                                                                                                                                                                            fetch('data.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('no');return r.json();})
-                                                                                                                                                                                                                                                                                                                                                                                            .then(function(d){if(Array.isArray(d)&&d.length){allData=d;renderApp();}}).catch(function(){});
-                                                                                                                                                                                                                                                                                                                                                                                            </script>
-                                                                                                                                                                                                                                                                                                                                                                                            </body>
-                                                                                                                                                                                                                                                                                                                                                                                            </html>
+  var q = document.getElementById('searchInput').value.trim().replace(',','.');
+
+  /* --- Tableau des matchs --- */
+  var matchesHtml = '';
+  allData.forEach(function(m){
+    if(q){
+      var found=false;
+      cols.forEach(function(c){
+        var o = m.odds && m.odds[c];
+        if(o && String(o.cote)===q) found=true;
+      });
+      if(!found) return;
+    }
+    matchesHtml += '<tr>';
+    matchesHtml += '<td><b>'+(m.startTime||'-')+'</b></td>';
+    matchesHtml += '<td class="matchCell">'+(m.match||'')+'<small>'+(m.league||'')+' • '+(m.date||'')+'</small></td>';
+    matchesHtml += '<td><b>'+(m.score||'-')+'</b></td>';
+    cols.forEach(function(c){
+      var o = m.odds && m.odds[c];
+      if(!o){
+        matchesHtml += '<td class="wait">-</td>';
+      } else {
+        var cls = o.result==='win' ? 'win' : (o.result==='lose' ? 'lose' : 'wait');
+        var style = (q && String(o.cote)===q) ? ' style="outline:2px solid #fff"' : '';
+        matchesHtml += '<td class="'+cls+'"'+style+'>'+Number(o.cote).toFixed(2)+'</td>';
+      }
+    });
+    matchesHtml += '</tr>';
+  });
+  document.getElementById('matchesBody').innerHTML =
+    matchesHtml || '<tr><td colspan="14">Aucun match avec cette côte</td></tr>';
+
+  /* --- Groupes de côtes répétées --- */
+  var groups = {};
+  allData.forEach(function(m){
+    cols.forEach(function(c){
+      var o = m.odds && m.odds[c];
+      if(!o || (o.result!=='win' && o.result!=='lose')) return;
+      var key = c+'|'+Number(o.cote).toFixed(2);
+      if(!groups[key]) groups[key] = {market:c, cote:o.cote, total:0, win:0, lose:0};
+      groups[key].total++;
+      if(o.result==='win') groups[key].win++; else groups[key].lose++;
+    });
+  });
+
+  var rows = Object.values(groups).filter(function(g){
+    return !q || String(g.cote)===q;
+  });
+  rows.sort(function(a,b){ return b.total - a.total; });
+
+  /* --- Tableau Côtes répétées --- */
+  var oddsHtml = '';
+  rows.forEach(function(g){
+    var pct = Math.round(g.win/g.total*100);
+    var fiable = (pct>=70 && g.total>=5);
+    var cls = pct>=70 ? 'good' : (pct>=50 ? 'mid' : 'bad');
+    oddsHtml += '<tr>';
+    oddsHtml += '<td><b>'+g.market+'</b></td>';
+    oddsHtml += '<td><b>'+Number(g.cote).toFixed(2)+'</b></td>';
+    oddsHtml += '<td>'+g.total+'</td>';
+    oddsHtml += '<td class="good">'+g.win+'</td>';
+    oddsHtml += '<td class="bad">'+g.lose+'</td>';
+    oddsHtml += '<td class="'+cls+'">'+pct+'%</td>';
+    oddsHtml += '<td>'+(fiable ? '✅ OUI' : '—')+'</td>';
+    oddsHtml += '</tr>';
+  });
+  document.getElementById('oddsBody').innerHTML =
+    oddsHtml || '<tr><td colspan="7">Aucune côte trouvée</td></tr>';
+
+  /* --- Tableau Très fiable --- */
+  var veryHtml = '';
+  rows.forEach(function(g){
+    var pct = Math.round(g.win/g.total*100);
+    if(pct<70 || g.total<5) return;
+    var examples = [];
+    allData.forEach(function(m){
+      var o = m.odds && m.odds[g.market];
+      if(!o) return;
+      if(Number(o.cote).toFixed(2) !== Number(g.cote).toFixed(2)) return;
+      if(!m.score) return;
+      var txt = outcomeTextFor(m, g.market);
+      if(txt && examples.indexOf(txt)===-1) examples.push(txt);
+    });
+    var lieux = examples.slice(0,3).join(" • ");
+    veryHtml += '<tr>';
+    veryHtml += '<td class="tfCote">'+Number(g.cote).toFixed(2)+'</td>';
+    veryHtml += '<td class="tfLieu">'+g.market+'<br><small>'+lieux+'</small></td>';
+    veryHtml += '<td class="tfPct">'+pct+'%<small><br>'+g.win+' / '+g.lose+' / '+g.total+'</small></td>';
+    veryHtml += '<td class="tfResult">Côte '+Number(g.cote).toFixed(2)+' ('+g.market+') : sorti '+g.total+' fois, réussi '+g.win+' fois ('+pct+'%).<br>Exemples : '+(lieux||'-')+'</td>';
+    veryHtml += '</tr>';
+  });
+  document.getElementById('veryBody').innerHTML =
+    veryHtml || '<tr><td colspan="4" style="text-align:center;padding:20px">Aucune côte très fiable pour le moment</td></tr>';
+}
+
+/* ====== Chargement des vraies données du robot ====== */
+fetch('data.json?_='+Date.now())
+  .then(function(r){ if(!r.ok) throw new Error('no data'); return r.json(); })
+  .then(function(d){
+    if(Array.isArray(d) && d.length>0) allData = d;
+    renderApp();
+  })
+  .catch(function(){
+    allData = demoData;
+    renderApp();
+  });
+
+/* Premier rendu immédiat avec les données démo */
+renderApp();
+</script>
+</body>
+</html>
