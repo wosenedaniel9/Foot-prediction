@@ -1,0 +1,251 @@
+[
+  {
+    "fixtureId": "1593733",
+    "match": "Auckland vs Adelaide United",
+    "league": "A-League",
+    "date": "2027-01-01",
+    "startTime": "05:00",
+    "score": "1-2",
+    "htScore": "0-1",
+    "odds": {
+      "1": {
+        "cote": 2.15,
+        "result": "lose"
+      },
+      "X": {
+        "cote": 3.6,
+        "result": "lose"
+      },
+      "2": {
+        "cote": 2.9,
+        "result": "win"
+      },
+      "BTTS Non": {
+        "cote": 2.62,
+        "result": "lose"
+      },
+      "BTTS Oui": {
+        "cote": 1.44,
+        "result": "win"
+      }
+    }
+  },
+  {
+    "fixtureId": "1667380",
+    "match": "Kashima vs Gamba Osaka",
+    "league": "Emperor Cup",
+    "date": "2027-01-01",
+    "startTime": "05:45",
+    "score": "0-0",
+    "htScore": "0-0",
+    "odds": {
+      "1": {
+        "cote": 2.1,
+        "result": "lose"
+      },
+      "X": {
+        "cote": 3.1,
+        "result": "win"
+      },
+      "2": {
+        "cote": 3.0,
+        "result": "lose"
+      },
+      "BTTS Non": {
+        "cote": 2.0,
+        "result": "win"
+      },
+      "BTTS Oui": {
+        "cote": 1.73,
+        "result": "lose"
+      }
+    }
+  },
+  {
+    "fixtureId": "1607377",
+    "match": "North District vs Eastern",
+    "league": "Premier League",
+    "date": "2027-01-01",
+    "startTime": "08:00",
+    "score": "1-0",
+    "htScore": "0-0",
+    "odds": {
+      "1": {
+        "cote": 1.75,
+        "result": "win"
+      },
+      "X": {
+        "cote": 3.75,
+        "result": "lose"
+      },
+      "2": {
+        "cote": 3.6,
+        "result": "lose"
+      },
+      "BTTS Non": {
+        "cote": 3.0,
+        "result": "win"
+      },
+      "BTTS Oui": {
+        "cote": 1.36,
+        "result": "lose"
+      }
+    }
+  },
+  {
+    "fixtureId": "1593734",
+    "match": "Western Sydney Wanderers vs Macarthur",
+    "league": "A-League",
+    "date": "2027-01-01",
+    "startTime": "09:00",
+    "score": "3-1",
+    "htScore": "2-1",
+    "odds": {
+      "1": {
+        "cote": 1.62,
+        "result": "win"
+      },
+      "X": {
+        "cote": 4.0,
+        "result": "lose"
+      },
+      "2": {
+        "cote": 4.4,
+        "result": "lose"
+      },
+      "BTTS Non": {
+        "cote": 2.62,
+        "result": "lose"
+      },
+      "BTTS Oui": {
+        "cote": 1.44,
+        "result": "win"
+      }
+    }
+  },
+  {
+    "fixtureId": "1640155",
+    "match": "Arambagh vs PWD Sports Club",
+    "league": "Premier League",
+    "date": "2027-01-01",
+    "startTime": "09:30",
+    "score": "1-1",
+    "htScore": "0-0",
+    "odds": {
+      "1": {
+        "cote": 1.83,
+        "result": "lose"
+      },
+      "X": {
+        "cote": 3.89,
+        "result": "win"
+      },
+      "2": {
+        "cote": 3.26,
+        "result": "lose"
+      },
+      "+2,5": {
+        "cote": 1.49,
+        "result": "lose"
+      },
+      "-2,5": {
+        "cote": 2.38,
+        "result": "win"
+      },
+      "+3,5": {
+        "cote": 2.34,
+        "result": "lose"
+      },
+      "-3,5": {
+        "cote": 1.5,
+        "result": "win"
+      },
+      "BTTS Non": {
+        "cote": 2.42,
+        "result": "lose"
+      },
+      "BTTS Oui": {
+        "cote": 1.47,
+        "result": "win"
+      }
+    }
+  },
+  {
+    "fixtureId": "1640156",
+    "match": "Bangladesh Police vs Bashundhara Kings",
+    "league": "Premier League",
+    "date": "2027-01-01",
+    "startTime": "09:30",
+    "score": "1-0",
+    "htScore": "1-0",
+    "odds": {
+      "1": {
+        "cote": 3.2,
+        "result": "win"
+      },
+      "X": {
+        "cote": 3.1,
+        "result": "lose"
+      },
+      "2": {
+        "cote": 2.05,
+        "result": "lose"
+      },
+      "BTTS Non": {
+        "cote": 2.0,
+        "result": "win"
+      },
+      "BTTS Oui": {
+        "cote": 1.73,
+        "result": "lose"
+      }
+    }
+  },
+  {
+    "fixtureId": "1640157",
+    "match": "Fakirerpool vs Chattogram",
+    "league": "Premier League",
+    "date": "2027-01-01",
+    "startTime": "09:30",
+    "score": null,
+    "htScore": null,
+    "odds": {
+      "1": {
+        "cote": 2.1,
+        "result": "wait"
+      },
+      "X": {
+        "cote": 3.98,
+        "result": "wait"
+      },
+      "2": {
+        "cote": 2.62,
+        "result": "wait"
+      },
+      "+2,5": {
+        "cote": 1.35,
+        "result": "wait"
+      },
+      "-2,5": {
+        "cote": 2.82,
+        "result": "wait"
+      },
+      "+3,5": {
+        "cote": 1.99,
+        "result": "wait"
+      },
+      "-3,5": {
+        "cote": 1.69,
+        "result": "wait"
+      },
+      "BTTS Non": {
+        "cote": 2.86,
+        "result": "wait"
+      },
+      "BTTS Oui": {
+        "cote": 1.35,
+        "result": "wait"
+      }
+    }
+  }
+]
