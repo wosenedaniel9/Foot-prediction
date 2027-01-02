@@ -247,5 +247,230 @@
         "result": "wait"
       }
     }
+  },
+  {
+    "fixtureId": "1593735",
+    "match": "Wellington Phoenix vs Newcastle Jets",
+    "league": "A-League",
+    "date": "2027-01-02",
+    "startTime": "05:00",
+    "score": null,
+    "htScore": null,
+    "odds": {
+      "1": {
+        "cote": 1.83,
+        "result": "wait"
+      },
+      "X": {
+        "cote": 4.0,
+        "result": "wait"
+      },
+      "2": {
+        "cote": 3.3,
+        "result": "wait"
+      },
+      "BTTS Non": {
+        "cote": 3.0,
+        "result": "wait"
+      },
+      "BTTS Oui": {
+        "cote": 1.36,
+        "result": "wait"
+      }
+    }
+  },
+  {
+    "fixtureId": "1632149",
+    "match": "Sydney FC W vs Brisbane Roar FC W",
+    "league": "A-League Women",
+    "date": "2027-01-02",
+    "startTime": "06:50",
+    "score": null,
+    "htScore": null,
+    "odds": {
+      "1": {
+        "cote": 2.0,
+        "result": "wait"
+      },
+      "X": {
+        "cote": 3.3,
+        "result": "wait"
+      },
+      "2": {
+        "cote": 3.1,
+        "result": "wait"
+      },
+      "BTTS Non": {
+        "cote": 2.62,
+        "result": "wait"
+      },
+      "BTTS Oui": {
+        "cote": 1.44,
+        "result": "wait"
+      }
+    }
+  },
+  {
+    "fixtureId": "1632150",
+    "match": "Canberra United W vs Melbourne Victory W",
+    "league": "A-League Women",
+    "date": "2027-01-02",
+    "startTime": "07:00",
+    "score": null,
+    "htScore": null,
+    "odds": {
+      "1": {
+        "cote": 2.45,
+        "result": "wait"
+      },
+      "X": {
+        "cote": 2.9,
+        "result": "wait"
+      },
+      "2": {
+        "cote": 2.6,
+        "result": "wait"
+      },
+      "BTTS Non": {
+        "cote": 2.05,
+        "result": "wait"
+      },
+      "BTTS Oui": {
+        "cote": 1.7,
+        "result": "wait"
+      }
+    }
+  },
+  {
+    "fixtureId": "1607371",
+    "match": "Eastern District vs Warriors",
+    "league": "Premier League",
+    "date": "2027-01-02",
+    "startTime": "08:00",
+    "score": null,
+    "htScore": null,
+    "odds": {
+      "1": {
+        "cote": 4.2,
+        "result": "wait"
+      },
+      "X": {
+        "cote": 3.6,
+        "result": "wait"
+      },
+      "2": {
+        "cote": 1.67,
+        "result": "wait"
+      },
+      "BTTS Non": {
+        "cote": 2.38,
+        "result": "wait"
+      },
+      "BTTS Oui": {
+        "cote": 1.53,
+        "result": "wait"
+      }
+    }
+  },
+  {
+    "fixtureId": "1640159",
+    "match": "Abahani vs Fortis",
+    "league": "Premier League",
+    "date": "2027-01-02",
+    "startTime": "09:30",
+    "score": null,
+    "htScore": null,
+    "odds": {
+      "1": {
+        "cote": 2.88,
+        "result": "wait"
+      },
+      "X": {
+        "cote": 3.5,
+        "result": "wait"
+      },
+      "2": {
+        "cote": 2.1,
+        "result": "wait"
+      },
+      "BTTS Non": {
+        "cote": 2.25,
+        "result": "wait"
+      },
+      "BTTS Oui": {
+        "cote": 1.6,
+        "result": "wait"
+      }
+    }
+  },
+  {
+    "fixtureId": "1640160",
+    "match": "Dhaka Wanderers vs Rahmatgonj MFS",
+    "league": "Premier League",
+    "date": "2027-01-02",
+    "startTime": "09:30",
+    "score": null,
+    "htScore": null,
+    "odds": {
+      "1": {
+        "cote": 9.1,
+        "result": "wait"
+      },
+      "X": {
+        "cote": 6.84,
+        "result": "wait"
+      },
+      "2": {
+        "cote": 1.17,
+        "result": "wait"
+      },
+      "+3,5": {
+        "cote": 1.44,
+        "result": "wait"
+      },
+      "-3,5": {
+        "cote": 2.51,
+        "result": "wait"
+      },
+      "BTTS Non": {
+        "cote": 2.76,
+        "result": "wait"
+      },
+      "BTTS Oui": {
+        "cote": 1.37,
+        "result": "wait"
+      }
+    }
+  },
+  {
+    "fixtureId": "1593736",
+    "match": "Sydney vs Brisbane Roar",
+    "league": "A-League",
+    "date": "2027-01-02",
+    "startTime": "09:40",
+    "score": null,
+    "htScore": null,
+    "odds": {
+      "1": {
+        "cote": 1.7,
+        "result": "wait"
+      },
+      "X": {
+        "cote": 3.6,
+        "result": "wait"
+      },
+      "2": {
+        "cote": 4.4,
+        "result": "wait"
+      },
+      "BTTS Non": {
+        "cote": 2.05,
+        "result": "wait"
+      },
+      "BTTS Oui": {
+        "cote": 1.7,
+        "result": "wait"
+      }
+    }
   }
 ]
