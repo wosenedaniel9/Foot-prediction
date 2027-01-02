@@ -254,28 +254,28 @@
     "league": "A-League",
     "date": "2027-01-02",
     "startTime": "05:00",
-    "score": null,
-    "htScore": null,
+    "score": "2-3",
+    "htScore": "1-1",
     "odds": {
       "1": {
         "cote": 1.83,
-        "result": "wait"
+        "result": "lose"
       },
       "X": {
         "cote": 4.0,
-        "result": "wait"
+        "result": "lose"
       },
       "2": {
         "cote": 3.3,
-        "result": "wait"
+        "result": "win"
       },
       "BTTS Non": {
         "cote": 3.0,
-        "result": "wait"
+        "result": "lose"
       },
       "BTTS Oui": {
         "cote": 1.36,
-        "result": "wait"
+        "result": "win"
       }
     }
   },
@@ -285,28 +285,28 @@
     "league": "A-League Women",
     "date": "2027-01-02",
     "startTime": "06:50",
-    "score": null,
-    "htScore": null,
+    "score": "1-1",
+    "htScore": "0-0",
     "odds": {
       "1": {
         "cote": 2.0,
-        "result": "wait"
+        "result": "lose"
       },
       "X": {
         "cote": 3.3,
-        "result": "wait"
+        "result": "win"
       },
       "2": {
         "cote": 3.1,
-        "result": "wait"
+        "result": "lose"
       },
       "BTTS Non": {
         "cote": 2.62,
-        "result": "wait"
+        "result": "lose"
       },
       "BTTS Oui": {
         "cote": 1.44,
-        "result": "wait"
+        "result": "win"
       }
     }
   },
@@ -316,28 +316,28 @@
     "league": "A-League Women",
     "date": "2027-01-02",
     "startTime": "07:00",
-    "score": null,
-    "htScore": null,
+    "score": "2-0",
+    "htScore": "2-0",
     "odds": {
       "1": {
         "cote": 2.45,
-        "result": "wait"
+        "result": "win"
       },
       "X": {
         "cote": 2.9,
-        "result": "wait"
+        "result": "lose"
       },
       "2": {
         "cote": 2.6,
-        "result": "wait"
+        "result": "lose"
       },
       "BTTS Non": {
         "cote": 2.05,
-        "result": "wait"
+        "result": "win"
       },
       "BTTS Oui": {
         "cote": 1.7,
-        "result": "wait"
+        "result": "lose"
       }
     }
   },
@@ -347,28 +347,28 @@
     "league": "Premier League",
     "date": "2027-01-02",
     "startTime": "08:00",
-    "score": null,
-    "htScore": null,
+    "score": "0-1",
+    "htScore": "0-0",
     "odds": {
       "1": {
         "cote": 4.2,
-        "result": "wait"
+        "result": "lose"
       },
       "X": {
         "cote": 3.6,
-        "result": "wait"
+        "result": "lose"
       },
       "2": {
         "cote": 1.67,
-        "result": "wait"
+        "result": "win"
       },
       "BTTS Non": {
         "cote": 2.38,
-        "result": "wait"
+        "result": "win"
       },
       "BTTS Oui": {
         "cote": 1.53,
-        "result": "wait"
+        "result": "lose"
       }
     }
   },
@@ -379,7 +379,7 @@
     "date": "2027-01-02",
     "startTime": "09:30",
     "score": null,
-    "htScore": null,
+    "htScore": "0-0",
     "odds": {
       "1": {
         "cote": 2.88,
@@ -410,7 +410,7 @@
     "date": "2027-01-02",
     "startTime": "09:30",
     "score": null,
-    "htScore": null,
+    "htScore": "0-1",
     "odds": {
       "1": {
         "cote": 9.1,
@@ -449,7 +449,7 @@
     "date": "2027-01-02",
     "startTime": "09:40",
     "score": null,
-    "htScore": null,
+    "htScore": "0-1",
     "odds": {
       "1": {
         "cote": 1.7,
@@ -469,6 +469,192 @@
       },
       "BTTS Oui": {
         "cote": 1.7,
+        "result": "wait"
+      }
+    }
+  },
+  {
+    "fixtureId": "1569500",
+    "match": "Juventus U20 vs Bologna U20",
+    "league": "Campionato Primavera - 1",
+    "date": "2027-01-02",
+    "startTime": "11:00",
+    "score": null,
+    "htScore": null,
+    "odds": {
+      "1": {
+        "cote": 2.5,
+        "result": "wait"
+      },
+      "X": {
+        "cote": 3.3,
+        "result": "wait"
+      },
+      "2": {
+        "cote": 2.3,
+        "result": "wait"
+      },
+      "BTTS Non": {
+        "cote": 2.75,
+        "result": "wait"
+      },
+      "BTTS Oui": {
+        "cote": 1.4,
+        "result": "wait"
+      }
+    }
+  },
+  {
+    "fixtureId": "1569501",
+    "match": "Lecce U20 vs Empoli U20",
+    "league": "Campionato Primavera - 1",
+    "date": "2027-01-02",
+    "startTime": "11:00",
+    "score": null,
+    "htScore": null,
+    "odds": {
+      "1": {
+        "cote": 1.67,
+        "result": "wait"
+      },
+      "X": {
+        "cote": 3.75,
+        "result": "wait"
+      },
+      "2": {
+        "cote": 4.0,
+        "result": "wait"
+      },
+      "BTTS Non": {
+        "cote": 2.2,
+        "result": "wait"
+      },
+      "BTTS Oui": {
+        "cote": 1.62,
+        "result": "wait"
+      }
+    }
+  },
+  {
+    "fixtureId": "1607372",
+    "match": "Kowloon City vs Shatin",
+    "league": "Premier League",
+    "date": "2027-01-02",
+    "startTime": "11:00",
+    "score": null,
+    "htScore": null,
+    "odds": {
+      "1": {
+        "cote": 2.0,
+        "result": "wait"
+      },
+      "X": {
+        "cote": 3.6,
+        "result": "wait"
+      },
+      "2": {
+        "cote": 3.0,
+        "result": "wait"
+      },
+      "BTTS Non": {
+        "cote": 2.75,
+        "result": "wait"
+      },
+      "BTTS Oui": {
+        "cote": 1.4,
+        "result": "wait"
+      }
+    }
+  },
+  {
+    "fixtureId": "1610693",
+    "match": "Life Sihanoukville vs Kompong Dewa",
+    "league": "C-League",
+    "date": "2027-01-02",
+    "startTime": "12:00",
+    "score": null,
+    "htScore": null,
+    "odds": {
+      "1": {
+        "cote": 3.5,
+        "result": "wait"
+      },
+      "X": {
+        "cote": 3.25,
+        "result": "wait"
+      },
+      "2": {
+        "cote": 1.85,
+        "result": "wait"
+      },
+      "BTTS Non": {
+        "cote": 2.05,
+        "result": "wait"
+      },
+      "BTTS Oui": {
+        "cote": 1.7,
+        "result": "wait"
+      }
+    }
+  },
+  {
+    "fixtureId": "1610694",
+    "match": "NagaWorld vs National Defense",
+    "league": "C-League",
+    "date": "2027-01-02",
+    "startTime": "12:00",
+    "score": null,
+    "htScore": null,
+    "odds": {
+      "1": {
+        "cote": 1.12,
+        "result": "wait"
+      },
+      "X": {
+        "cote": 8.0,
+        "result": "wait"
+      },
+      "2": {
+        "cote": 10.0,
+        "result": "wait"
+      },
+      "BTTS Non": {
+        "cote": 2.1,
+        "result": "wait"
+      },
+      "BTTS Oui": {
+        "cote": 1.67,
+        "result": "wait"
+      }
+    }
+  },
+  {
+    "fixtureId": "1645120",
+    "match": "Bắc Ninh vs Văn Hiến",
+    "league": "Cup",
+    "date": "2027-01-02",
+    "startTime": "12:00",
+    "score": null,
+    "htScore": null,
+    "odds": {
+      "1": {
+        "cote": 1.4,
+        "result": "wait"
+      },
+      "X": {
+        "cote": 3.8,
+        "result": "wait"
+      },
+      "2": {
+        "cote": 6.5,
+        "result": "wait"
+      },
+      "BTTS Non": {
+        "cote": 1.91,
+        "result": "wait"
+      },
+      "BTTS Oui": {
+        "cote": 1.91,
         "result": "wait"
       }
     }
